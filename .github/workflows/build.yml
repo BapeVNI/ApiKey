@@ -1,0 +1,28 @@
+name: Build LiquidGlassKey Dylib
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile LiquidGlassKey.dylib
+        run: |
+          clang -dynamiclib -arch arm64 \
+            -isysroot $(xcrun --sdk iphoneos --show-sdk-path) \
+            -miphoneos-version-min=13.0 \
+            -fobjc-arc \
+            -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics \
+            LiquidGlassKey.m -o LiquidGlassKey.dylib
+
+      - name: Upload Dylib Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidGlassKey-Dylib
+          path: LiquidGlassKey.dylib
