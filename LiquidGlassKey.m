@@ -4,8 +4,8 @@
 // =========================================================================
 // THAY ĐƯỜNG LINK TỚI FILE api.php TRÊN HOSTING CỦA BẠN VÀO DÒNG DƯỚI ĐÂY:
 // =========================================================================
-static NSString * const kApiEndpoint     = @"https://ten-mien-cua-ban.com/api/api.php";
-static NSString * const kDefaultBuyURL   = @"https://t.me/link_cua_ban";
+static NSString * const kApiEndpoint     = @"https://thanhloc.site/apikey/api.php";
+static NSString * const kDefaultBuyURL   = @"https://t.me/bapevni";
 static NSString * const kSavedKeyStorage = @"LiquidGlass_SavedLicenseKey_v2";
 static NSTimeInterval const kLaunchDelay = 1.5;
 
